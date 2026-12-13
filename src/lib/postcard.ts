@@ -27,13 +27,13 @@ export const TEMPLATES = {
     printed: [{ label: "切手", x: 8.9, y: 10.8, width: 20.4, height: 24.8 }],
     recipientPostcode: {
       centers: [46.9, 53.9, 60.9, 68.5, 75.2, 82.1, 88.9],
-      y: 14.7,
+      y: 15.2,
       width: 6.2,
       height: 8.4,
     },
     senderPostcode: {
-      centers: SENDER_CENTERS.map((x) => x + 1.5),
-      y: 137.4,
+      centers: SENDER_CENTERS.map((x) => x + 0.75),
+      y: 138.9,
       width: 4,
       height: 6.6,
     },
