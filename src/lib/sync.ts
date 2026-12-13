@@ -4,7 +4,7 @@ import { replicateRxCollection, type RxReplicationState } from "rxdb/plugins/rep
 import { filter, map, Subject } from "rxjs";
 import { db } from "@/lib/db";
 
-const COLLECTIONS = ["senders", "books", "recipients"] as const;
+const COLLECTIONS = ["senders", "books", "recipients", "printers"] as const;
 const RECONNECT_DELAY = 5_000;
 
 type Collection = (typeof COLLECTIONS)[number];

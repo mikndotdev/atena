@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { deepEqual } from "rxdb/plugins/utils";
 
-export const SYNCED_COLLECTIONS = ["senders", "books", "recipients"] as const;
+export const SYNCED_COLLECTIONS = ["senders", "books", "recipients", "printers"] as const;
 export type SyncedCollection = (typeof SYNCED_COLLECTIONS)[number];
 
 export type SyncDoc = { id: string; _deleted: boolean } & Record<string, unknown>;

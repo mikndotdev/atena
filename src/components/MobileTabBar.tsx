@@ -3,10 +3,12 @@ import type { LucideIcon } from "lucide-react";
 import { Link, matchPath } from "react-router";
 import { GlassLens } from "@/components/liquid-glass/glass-lens";
 
-export type TabItem = { name: string; href: string; match?: string; icon: LucideIcon };
+export type TabItem = { name: string; href: string; match?: string | string[]; icon: LucideIcon };
 
 const isCurrent = (item: TabItem, pathname: string) =>
-  item.match ? matchPath(item.match, pathname) !== null : item.href === pathname;
+  item.match
+    ? [item.match].flat().some((pattern) => matchPath(pattern, pathname) !== null)
+    : item.href === pathname;
 
 /** Bottom tab bar for phones, with the liquid glass lens sliding between tabs. Hidden from md up. */
 export function MobileTabBar({ items, pathname }: { items: TabItem[]; pathname: string }) {

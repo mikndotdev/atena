@@ -1,6 +1,6 @@
 import { useLogto } from "@logto/react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
-import { BookUserIcon, PrinterIcon, UserRoundIcon } from "lucide-react";
+import { BookUserIcon, PrinterIcon, SlidersHorizontalIcon, UserRoundIcon } from "lucide-react";
 import { Outlet, useLocation } from "react-router";
 import { AccountPill } from "@/components/AccountPill";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -15,7 +15,13 @@ const copyright = `2020-${new Date().getFullYear()} MikanDev`;
 const navigation: TabItem[] = [
   { name: "住所録", href: "/addresses", match: "/addresses/*", icon: BookUserIcon },
   { name: "差出人", href: "/senders", icon: UserRoundIcon },
-  { name: "印刷", href: "/print", icon: PrinterIcon },
+  {
+    name: "印刷",
+    href: "/print",
+    match: ["/print", "/print/editor", "/print/:bookId/editor"],
+    icon: PrinterIcon,
+  },
+  { name: "印刷設定", href: "/print/config", match: "/print/config/*", icon: SlidersHorizontalIcon },
 ];
 
 const social = [{ name: "GitHub", href: "https://github.com/mikndotdev", icon: SiGithub }];

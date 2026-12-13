@@ -14,11 +14,23 @@ export type Address = {
 export type Sender = Address;
 export type Recipient = Address & { bookId: string };
 export type Book = { id: string; title: string; createdAt: number };
+/** Corrections for one printer's feed: shifts in mm toward each edge, and a zoom in %. */
+export type Printer = {
+  id: string;
+  name: string;
+  up: number;
+  down: number;
+  left: number;
+  right: number;
+  zoom: number;
+  createdAt: number;
+};
 
 type Collections = {
   senders: RxCollection<Sender>;
   books: RxCollection<Book>;
   recipients: RxCollection<Recipient>;
+  printers: RxCollection<Printer>;
 };
 export type AtenaDatabase = RxDatabase<Collections>;
 
@@ -102,11 +114,29 @@ async function createDb() {
         indexes: ["bookId"],
       },
     },
+    printers: {
+      schema: {
+        version: 0,
+        type: "object",
+        primaryKey: "id",
+        properties: {
+          id: { type: "string", maxLength: 36 },
+          name: { type: "string" },
+          up: { type: "number" },
+          down: { type: "number" },
+          left: { type: "number" },
+          right: { type: "number" },
+          zoom: { type: "number" },
+          createdAt: { type: "number" },
+        },
+        required: ["id", "name", "up", "down", "left", "right", "zoom", "createdAt"],
+      },
+    },
   });
   return addressDatabase;
 }
 
-export type DocTypes = { senders: Sender; books: Book; recipients: Recipient };
+export type DocTypes = { senders: Sender; books: Book; recipients: Recipient; printers: Printer };
 export type CollectionName = keyof DocTypes;
 
 export async function collection<C extends CollectionName>(name: C) {

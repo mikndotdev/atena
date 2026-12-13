@@ -158,14 +158,16 @@ const MobileMenuItem: React.FC<MobileMenuItemProps> = ({
 export interface NavigationItem {
   name: string;
   href: string;
-  match?: string;
+  match?: string | string[];
 }
 
 const isCurrentItem = (item: NavigationItem, index: number, current?: string | number) =>
   typeof current === "number"
     ? index === current
     : current !== undefined &&
-      (item.match ? matchPath(item.match, current) !== null : item.href === current);
+      (item.match
+        ? [item.match].flat().some((pattern) => matchPath(pattern, current) !== null)
+        : item.href === current);
 
 export interface HeaderButtonProps {
   href?: string;

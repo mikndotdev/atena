@@ -14,28 +14,18 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { ADDRESS_FIELDS, type AddressField } from "@/lib/addressFields";
 import { autofillAddress } from "@/lib/autofill";
 import { collection, isBlankAddress, newAddress, updateDoc, type Sender } from "@/lib/db";
 import { formatPostcode, normalizePostcode } from "@/lib/postcode";
 import { useDocs } from "@/lib/useDocs";
-
-type SenderField = keyof Omit<Sender, "id" | "createdAt">;
-
-const FIELDS: { id: SenderField; label: string; placeholder?: string }[] = [
-  { id: "surname", label: "姓" },
-  { id: "name", label: "名" },
-  { id: "customFullName", label: "宛名表記（任意）", placeholder: "空欄の場合は姓名を使います" },
-  { id: "postcode", label: "郵便番号", placeholder: "123-4567" },
-  { id: "address1", label: "住所" },
-  { id: "address2", label: "建物名・部屋番号" },
-];
 
 function displayName(sender: Sender) {
   return sender.customFullName || `${sender.surname} ${sender.name}`.trim() || "名前未入力";
 }
 
 function SenderCard({ sender, defaultOpen }: { sender: Sender; defaultOpen: boolean }) {
-  const save = (field: SenderField, raw: string) => {
+  const save = (field: AddressField, raw: string) => {
     const value = field === "postcode" ? (normalizePostcode(raw) ?? raw.trim()) : raw.trim();
     if (value === sender[field]) return;
     void updateDoc("senders", sender.id, { [field]: value }).then(() => {
@@ -79,7 +69,7 @@ function SenderCard({ sender, defaultOpen }: { sender: Sender; defaultOpen: bool
       <CollapsibleContent>
         <CardContent>
           <FieldGroup className="grid gap-4 sm:grid-cols-2">
-            {FIELDS.map(({ id, label, placeholder }) => (
+            {ADDRESS_FIELDS.map(({ id, label, placeholder }) => (
               <Field key={id}>
                 <FieldLabel htmlFor={`${sender.id}-${id}`}>{label}</FieldLabel>
                 <Input
