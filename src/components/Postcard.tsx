@@ -12,6 +12,10 @@ import {
 const MINCHO = '"Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif';
 const RECIPIENT_TOP = 27;
 const ADDRESS2_INDENT = 8;
+// The sender block sits centred above the sender's postcode boxes, the same size on every card.
+const SENDER_HEIGHT = 58;
+const SENDER_GAP = 3;
+const SENDER_NAME_SPACE = 3;
 
 const mm = (value: number) => `${value}mm`;
 
@@ -78,7 +82,9 @@ export function Postcard({
   guides?: boolean;
 }) {
   const recipientLength = template.recipientBottom - RECIPIENT_TOP;
-  const senderLength = template.sender.bottom - template.sender.top;
+  const senderBoxes = template.senderPostcode;
+  const senderBottom = senderBoxes.y - senderBoxes.height / 2 - SENDER_GAP;
+  const senderCenter = (senderBoxes.centers[0] + senderBoxes.centers.at(-1)!) / 2;
   const vertical: CSSProperties = { writingMode: "vertical-rl", lineHeight: 1.25 };
 
   return (
@@ -126,7 +132,7 @@ export function Postcard({
             text={toVertical(recipient.address2)}
             length={recipientLength - ADDRESS2_INDENT}
             max={5}
-            style={{ paddingBlockStart: mm(ADDRESS2_INDENT) }}
+            style={{ paddingInlineStart: mm(ADDRESS2_INDENT) }}
           />
         </div>
         <div
@@ -143,26 +149,26 @@ export function Postcard({
         <PostcodeRow boxes={template.senderPostcode} postcode={sender?.postcode ?? ""} />
         {sender && (
           <div
-            className="absolute flex flex-col gap-[1mm]"
+            className="absolute flex -translate-x-1/2 flex-col gap-[1mm]"
             style={{
               ...vertical,
-              right: mm(63),
-              top: mm(template.sender.top),
-              height: mm(senderLength),
+              left: mm(senderCenter),
+              top: mm(senderBottom - SENDER_HEIGHT),
+              height: mm(SENDER_HEIGHT),
             }}
           >
-            <Column text={toVertical(sender.address1)} length={senderLength} max={4} />
+            <Column text={toVertical(sender.address1)} length={SENDER_HEIGHT} max={4} />
             <Column
               text={toVertical(sender.address2)}
-              length={senderLength - ADDRESS2_INDENT}
+              length={SENDER_HEIGHT - ADDRESS2_INDENT}
               max={3.5}
-              style={{ paddingBlockStart: mm(ADDRESS2_INDENT) }}
+              style={{ paddingInlineStart: mm(ADDRESS2_INDENT) }}
             />
             <Column
               text={toVertical(displayName(sender))}
-              length={senderLength}
+              length={SENDER_HEIGHT}
               max={6}
-              style={{ textAlign: "end" }}
+              style={{ textAlign: "end", marginBlockStart: mm(SENDER_NAME_SPACE) }}
             />
           </div>
         )}

@@ -16,25 +16,28 @@ export type Template = {
   senderPostcode: PostcodeBoxes;
   /** Lowest point recipient text may reach. */
   recipientBottom: number;
-  /** The sender's address and name sit in this band on the left. */
-  sender: { top: number; bottom: number };
 };
 
 const SENDER_CENTERS = [7.7, 11.7, 15.7, 20.7, 24.7, 28.7, 32.7];
 
 export const TEMPLATES = {
+  // Postcodes corrected from test prints on current cards, which differ from the scanned one.
   standard: {
     label: "通常はがき",
     printed: [{ label: "切手", x: 8.9, y: 10.8, width: 20.4, height: 24.8 }],
     recipientPostcode: {
       centers: [46.9, 53.9, 60.9, 68.5, 75.2, 82.1, 88.9],
-      y: 15.7,
+      y: 13.7,
       width: 6.2,
       height: 8.4,
     },
-    senderPostcode: { centers: SENDER_CENTERS, y: 140.4, width: 4, height: 6.6 },
+    senderPostcode: {
+      centers: SENDER_CENTERS.map((x) => x + 3),
+      y: 134.4,
+      width: 4,
+      height: 6.6,
+    },
     recipientBottom: 134,
-    sender: { top: 48, bottom: 134 },
   },
   // The lottery strip at the bottom pushes the sender's postcode boxes up.
   nenga: {
@@ -53,7 +56,6 @@ export const TEMPLATES = {
     },
     senderPostcode: { centers: SENDER_CENTERS, y: 126.2, width: 4, height: 6.6 },
     recipientBottom: 118,
-    sender: { top: 62, bottom: 120 },
   },
 } satisfies Record<string, Template>;
 
