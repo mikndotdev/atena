@@ -1,10 +1,12 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, DownloadIcon, UploadIcon } from "lucide-react";
+import { useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AddressGrid } from "@/components/AddressGrid";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
-import { updateDoc } from "@/lib/db";
+import { downloadAddressCsv, readAddressCsv } from "@/lib/csv";
+import { collection, updateDoc } from "@/lib/db";
 import { useDocs } from "@/lib/useDocs";
 
 export function AddressBook() {
@@ -12,6 +14,21 @@ export function AddressBook() {
   const books = useDocs("books", { id: bookId });
   const rows = useDocs("recipients", { bookId });
   const book = books?.[0];
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<{ message: string; error?: boolean }>();
+
+  const importCsv = async (file: File) => {
+    try {
+      const imported = await readAddressCsv(file);
+      if ("error" in imported) return setStatus({ message: imported.error, error: true });
+      await (await collection("recipients")).bulkInsert(
+        imported.addresses.map((address) => ({ ...address, bookId })),
+      );
+      setStatus({ message: `${imported.addresses.length}件の住所を取り込みました。` });
+    } catch {
+      setStatus({ message: "CSVを読み込めませんでした。", error: true });
+    }
+  };
 
   if (books && !book) {
     return (
@@ -29,15 +46,43 @@ export function AddressBook() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Button
-        variant="ghost"
-        className="-ml-2.5 self-start"
-        nativeButton={false}
-        render={<Link to="/addresses" />}
-      >
-        <ArrowLeftIcon data-icon="inline-start" />
-        住所録一覧へ戻る
-      </Button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Button
+          variant="ghost"
+          className="-ml-2.5"
+          nativeButton={false}
+          render={<Link to="/addresses" />}
+        >
+          <ArrowLeftIcon data-icon="inline-start" />
+          住所録一覧へ戻る
+        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => fileInput.current?.click()}>
+            <UploadIcon data-icon="inline-start" />
+            CSVを取り込む
+          </Button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".csv,text/csv"
+            hidden
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) void importCsv(file);
+            }}
+          />
+          <Button variant="outline" onClick={() => downloadAddressCsv(book.title, rows)}>
+            <DownloadIcon data-icon="inline-start" />
+            CSVに書き出す
+          </Button>
+        </div>
+      </div>
+      {status && (
+        <p role="status" className={status.error ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
+          {status.message}
+        </p>
+      )}
       <Input
         key={book.title}
         defaultValue={book.title}

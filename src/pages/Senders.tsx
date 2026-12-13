@@ -15,7 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { autofillAddress } from "@/lib/autofill";
-import { collection, newAddress, updateDoc, type Sender } from "@/lib/db";
+import { collection, isBlankAddress, newAddress, updateDoc, type Sender } from "@/lib/db";
 import { formatPostcode, normalizePostcode } from "@/lib/postcode";
 import { useDocs } from "@/lib/useDocs";
 
@@ -62,7 +62,7 @@ function SenderCard({ sender, defaultOpen }: { sender: Sender; defaultOpen: bool
               label={`${displayName(sender)}を削除`}
               title="差出人を削除しますか？"
               description={`「${displayName(sender)}」を削除します。`}
-              skip={FIELDS.every(({ id }) => !sender[id].trim())}
+              skip={isBlankAddress(sender)}
               onConfirm={() =>
                 void collection("senders").then((c) => c.findOne(sender.id).remove())
               }

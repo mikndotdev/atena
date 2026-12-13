@@ -16,7 +16,7 @@ export function AccountPill() {
   };
 
   return (
-    <div className="flex h-9 w-full items-center gap-2 lg:w-fit rounded-full bg-secondary p-1 text-secondary-foreground shadow-xs">
+    <div className="flex h-9 w-fit items-center gap-2 rounded-full bg-secondary p-1 text-secondary-foreground shadow-xs">
       <button
         type="button"
         aria-label="Sign out"

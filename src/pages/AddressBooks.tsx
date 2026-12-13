@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ConfirmDelete } from "@/components/ConfirmDelete";
 import { NewBookDialog } from "@/components/NewBookDialog";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { collection } from "@/lib/db";
+import { collection, isBlankAddress } from "@/lib/db";
 import { useDocs } from "@/lib/useDocs";
 
 async function deleteBook(bookId: string) {
@@ -10,21 +10,11 @@ async function deleteBook(bookId: string) {
   await (await collection("books")).findOne(bookId).remove();
 }
 
-const FILLED_FIELDS = [
-  "surname",
-  "name",
-  "customFullName",
-  "postcode",
-  "address1",
-  "address2",
-] as const;
-
 export function AddressBooks() {
   const books = useDocs("books");
   const recipients = useDocs("recipients");
   const countFor = (bookId: string) =>
-    recipients?.filter((r) => r.bookId === bookId && FILLED_FIELDS.some((f) => r[f].trim()))
-      .length ?? 0;
+    recipients?.filter((r) => r.bookId === bookId && !isBlankAddress(r)).length ?? 0;
 
   return (
     <div className="flex flex-col gap-3">

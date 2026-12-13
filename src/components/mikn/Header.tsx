@@ -299,12 +299,12 @@ export const Header = forwardRef<HTMLDivElement, HeaderProps>(
               </svg>
             </button>
           ) : (
-            <div className="h-9 w-9 md:hidden" />
+            mobileMenu && <div className="h-9 w-9 md:hidden" />
           )}
 
           <Link
             to={brand.href}
-            className="-m-1.5 flex items-center gap-2 p-1.5 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:justify-self-start"
+            className={`-m-1.5 flex items-center gap-2 p-1.5 md:static md:translate-x-0 md:justify-self-start ${mobileMenu ? "absolute left-1/2 -translate-x-1/2" : ""}`}
           >
             {brand.logo}
             {brand.showTitle && (

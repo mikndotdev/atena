@@ -1,5 +1,5 @@
-import { newAddress, type Address } from "@/lib/db";
-import { normalizePostcode } from "@/lib/postcode";
+import { isBlankAddress, newAddress, type Address } from "@/lib/db";
+import { formatPostcode, normalizePostcode } from "@/lib/postcode";
 
 type AddressField = keyof Omit<Address, "id" | "createdAt">;
 
@@ -12,10 +12,26 @@ const COLUMNS: { field: AddressField; header: string }[] = [
   { field: "address2", header: "建物名・部屋番号" },
 ];
 
-/** The import template, just the header row, with a BOM so Excel reads it as UTF-8. */
-export const TEMPLATE_URL = `data:text/csv;charset=utf-8,${encodeURIComponent(
-  `\uFEFF${COLUMNS.map((c) => c.header).join(",")}\r\n`,
-)}`;
+const HEADERS = COLUMNS.map((c) => c.header);
+
+const quote = (value: string) => (/[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
+
+/** CSV text with a BOM, so Excel reads it as UTF-8 rather than Shift_JIS. */
+const toCsv = (rows: string[][]) => `\uFEFF${rows.map((row) => row.map(quote).join(",")).join("\r\n")}\r\n`;
+
+/** The import template: just the header row. */
+export const TEMPLATE_URL = `data:text/csv;charset=utf-8,${encodeURIComponent(toCsv([HEADERS]))}`;
+
+/** Downloads the addresses that have anything in them, in the template's columns. */
+export function downloadAddressCsv(fileName: string, addresses: Address[]) {
+  const rows = addresses
+    .filter((address) => !isBlankAddress(address))
+    // Hyphenated, so Excel keeps a postcode's leading zero instead of reading it as a number.
+    .map((address) => COLUMNS.map(({ field }) => (field === "postcode" ? formatPostcode(address[field]) : address[field])));
+  const url = URL.createObjectURL(new Blob([toCsv([HEADERS, ...rows])], { type: "text/csv;charset=utf-8" }));
+  Object.assign(document.createElement("a"), { href: url, download: `${fileName}.csv` }).click();
+  URL.revokeObjectURL(url);
+}
 
 /** RFC 4180: quoted fields may hold commas, newlines and doubled quotes. */
 function parseCsv(text: string) {
