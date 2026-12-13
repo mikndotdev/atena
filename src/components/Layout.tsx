@@ -1,4 +1,5 @@
 import { useLogto } from "@logto/react";
+import { cn } from "cn";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { BookUserIcon, PrinterIcon, SlidersHorizontalIcon, UserRoundIcon } from "lucide-react";
 import { Outlet, useLocation } from "react-router";
@@ -56,6 +57,7 @@ export function Layout() {
   const { pathname } = useLocation();
   const { isAuthenticated } = useLogto();
   const signIn = useSignIn();
+  const showTabBar = pathname !== "/";
 
   return (
     <>
@@ -75,13 +77,16 @@ export function Layout() {
         social={social}
         links={links}
         copyright={copyright}
-        className="bg-secondary pb-[calc(5.5rem+env(safe-area-inset-bottom))] font-bold text-white md:pb-0"
+        className={cn(
+          "bg-secondary font-bold text-white",
+          showTabBar && "pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0",
+        )}
       >
         <div className="flex items-center self-end">
           <img src={MikanCat} width={200} height={100} alt=":3" className="mb-0 ml-2" />
         </div>
       </Footer>
-      <MobileTabBar items={navigation} pathname={pathname} />
+      {showTabBar && <MobileTabBar items={navigation} pathname={pathname} />}
     </>
   );
 }
