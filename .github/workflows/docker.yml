@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - master
 
 permissions:
   contents: read
@@ -35,9 +35,9 @@ jobs:
           context: .
           push: true
           build-args: |
-            VITE_LOGTO_ENDPOINT=${{ vars.VITE_LOGTO_ENDPOINT }}
-            VITE_LOGTO_APP_ID=${{ vars.VITE_LOGTO_APP_ID }}
-            VITE_LOGTO_API_RESOURCE=${{ vars.VITE_LOGTO_API_RESOURCE }}
+            VITE_LOGTO_ENDPOINT=${{ secrets.VITE_LOGTO_ENDPOINT }}
+            VITE_LOGTO_APP_ID=${{ secrets.VITE_LOGTO_APP_ID }}
+            VITE_LOGTO_API_RESOURCE=${{ secrets.VITE_LOGTO_API_RESOURCE }}
           tags: |
             cr.mikandev.com/${{ github.repository }}:latest-amd
             cr.mikandev.com/${{ github.repository }}:${{ github.sha }}-amd
@@ -66,9 +66,9 @@ jobs:
           context: .
           push: true
           build-args: |
-            VITE_LOGTO_ENDPOINT=${{ vars.VITE_LOGTO_ENDPOINT }}
-            VITE_LOGTO_APP_ID=${{ vars.VITE_LOGTO_APP_ID }}
-            VITE_LOGTO_API_RESOURCE=${{ vars.VITE_LOGTO_API_RESOURCE }}
+            VITE_LOGTO_ENDPOINT=${{ secrets.VITE_LOGTO_ENDPOINT }}
+            VITE_LOGTO_APP_ID=${{ secrets.VITE_LOGTO_APP_ID }}
+            VITE_LOGTO_API_RESOURCE=${{ secrets.VITE_LOGTO_API_RESOURCE }}
           tags: |
             cr.mikandev.com/${{ github.repository }}:latest-arm
             cr.mikandev.com/${{ github.repository }}:${{ github.sha }}-arm

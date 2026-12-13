@@ -36,7 +36,7 @@ export function AddressBook() {
         render={<Link to="/addresses" />}
       >
         <ArrowLeftIcon data-icon="inline-start" />
-        住所録の一覧
+        住所録一覧へ戻る
       </Button>
       <Input
         key={book.title}
