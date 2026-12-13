@@ -21,9 +21,9 @@ export function AddressBook() {
     try {
       const imported = await readAddressCsv(file);
       if ("error" in imported) return setStatus({ message: imported.error, error: true });
-      await (await collection("recipients")).bulkInsert(
-        imported.addresses.map((address) => ({ ...address, bookId })),
-      );
+      await (
+        await collection("recipients")
+      ).bulkInsert(imported.addresses.map((address) => ({ ...address, bookId })));
       setStatus({ message: `${imported.addresses.length}件の住所を取り込みました。` });
     } catch {
       setStatus({ message: "CSVを読み込めませんでした。", error: true });
@@ -79,7 +79,10 @@ export function AddressBook() {
         </div>
       </div>
       {status && (
-        <p role="status" className={status.error ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
+        <p
+          role="status"
+          className={status.error ? "text-sm text-destructive" : "text-sm text-muted-foreground"}
+        >
           {status.message}
         </p>
       )}

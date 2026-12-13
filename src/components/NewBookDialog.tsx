@@ -69,7 +69,12 @@ export function NewBookDialog() {
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="new-book-title">名前</FieldLabel>
-              <Input id="new-book-title" name="title" placeholder={`${new Date().getFullYear()+1} 年賀状`} autoFocus />
+              <Input
+                id="new-book-title"
+                name="title"
+                placeholder={`${new Date().getFullYear() + 1} 年賀状`}
+                autoFocus
+              />
             </Field>
             <Field data-invalid={error ? true : undefined}>
               <FieldLabel htmlFor="new-book-csv">CSVから取り込む（任意）</FieldLabel>

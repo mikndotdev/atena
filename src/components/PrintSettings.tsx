@@ -1,7 +1,7 @@
 import { PrinterIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "@/components/ui/button";
+import { PrintButton } from "@/components/PrintButton";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { SettingSelect } from "@/components/SettingSelect";
 import { Input } from "@/components/ui/input";
@@ -83,13 +83,13 @@ export function PrintSettings({
             ]}
           />
         </Field>
-        <Button className="ms-auto" disabled={count === 0} onClick={() => window.print()}>
+        <PrintButton className="ms-auto" disabled={count === 0}>
           <PrinterIcon data-icon="inline-start" />
           {count}枚を印刷
-        </Button>
+        </PrintButton>
       </div>
       <FieldDescription>
-        印刷画面で用紙サイズを「はがき」、余白を「なし」、倍率を100%にしてください。赤い点線の枠は画面上の目安で、印刷されません。
+        印刷画面でカラーを「白黒」、用紙サイズを「はがき」にしてください。赤い点線の枠は画面上の目安で、印刷されません。
       </FieldDescription>
     </div>
   );
@@ -98,7 +98,7 @@ export function PrintSettings({
 /** What the printer gets: only these cards, one per postcard-sized page. */
 export function PrintSheet({ children }: { children: ReactNode }) {
   return createPortal(
-    <div className="hidden print:block [&>*:not(:last-child)]:break-after-page">
+    <div className="print-sheet hidden print:block [&>*:not(:last-child)]:break-after-page">
       <style>{PAGE_STYLE}</style>
       {children}
     </div>,

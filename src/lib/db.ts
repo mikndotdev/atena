@@ -59,7 +59,14 @@ export function newAddress(): Address {
   };
 }
 
-const TEXT_FIELDS = ["surname", "name", "customFullName", "postcode", "address1", "address2"] as const;
+const TEXT_FIELDS = [
+  "surname",
+  "name",
+  "customFullName",
+  "postcode",
+  "address1",
+  "address2",
+] as const;
 
 /** True when nothing has been typed into any field yet. */
 export function isBlankAddress(address: Address) {

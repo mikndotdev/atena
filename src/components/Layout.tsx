@@ -21,7 +21,12 @@ const navigation: TabItem[] = [
     match: ["/print", "/print/editor", "/print/:bookId/editor"],
     icon: PrinterIcon,
   },
-  { name: "印刷設定", href: "/print/config", match: "/print/config/*", icon: SlidersHorizontalIcon },
+  {
+    name: "印刷設定",
+    href: "/print/config",
+    match: "/print/config/*",
+    icon: SlidersHorizontalIcon,
+  },
 ];
 
 const social = [{ name: "GitHub", href: "https://github.com/mikndotdev", icon: SiGithub }];

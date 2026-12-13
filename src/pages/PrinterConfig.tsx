@@ -10,6 +10,7 @@ import {
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { Postcard, PostcardPreview } from "@/components/Postcard";
+import { PrintButton } from "@/components/PrintButton";
 import { PrintSheet } from "@/components/PrintSettings";
 import { SettingSelect } from "@/components/SettingSelect";
 import { Button } from "@/components/ui/button";
@@ -178,10 +179,10 @@ function PrinterForm({ printer }: { printer: Printer }) {
           onChange={(id) => setTemplateId(id as TemplateId)}
           items={Object.entries(TEMPLATES).map(([value, t]) => ({ value, label: t.label }))}
         />
-        <Button variant="outline" onClick={() => window.print()}>
+        <PrintButton variant="outline">
           <PrinterIcon data-icon="inline-start" />
           テスト印刷
-        </Button>
+        </PrintButton>
       </div>
     </div>
   );

@@ -43,7 +43,10 @@ export function Print() {
       ))}
       {books?.length === 0 && (
         <p className="text-sm text-muted-foreground">
-          住所録がまだありません。<Link to="/addresses" className="underline underline-offset-4">住所録</Link>
+          住所録がまだありません。
+          <Link to="/addresses" className="underline underline-offset-4">
+            住所録
+          </Link>
           で作成してください。
         </p>
       )}

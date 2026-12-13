@@ -1,10 +1,11 @@
-import { Navigate, Route, Routes } from "react-router";
+import { Route, Routes } from "react-router";
 import { AuthReady } from "@/components/AuthReady";
 import { Layout } from "@/components/Layout";
 import { SyncConsentDialog } from "@/components/SyncConsentDialog";
 import { useSync } from "@/lib/sync";
 import { AddressBook } from "@/pages/AddressBook";
 import { AddressBooks } from "@/pages/AddressBooks";
+import { Landing } from "@/pages/Landing";
 import { Callback } from "@/pages/Callback";
 import { Print } from "@/pages/Print";
 import { PrintBook } from "@/pages/PrintBook";
@@ -21,7 +22,7 @@ export default function App() {
       <Routes>
         <Route path="callback" element={<Callback />} />
         <Route element={<Layout />}>
-          <Route index element={<Navigate to="/addresses" replace />} />
+          <Route index element={<Landing />} />
           <Route path="addresses" element={<AddressBooks />} />
           <Route path="addresses/:bookId" element={<AddressBook />} />
           <Route path="senders" element={<Senders />} />
